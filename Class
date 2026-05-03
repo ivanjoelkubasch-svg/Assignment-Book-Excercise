@@ -1,0 +1,74 @@
+public class Book {
+
+    // Felder (private = nur innerhalb der Klasse zugänglich)
+    private String authorName;
+    private String title;
+    private int pages;
+    private int refNumber; // Bibliotheks-Referenznummer, startet immer bei 0
+
+    // Konstruktor: wird aufgerufen wenn ein neues Buch-Objekt erstellt wird
+    public Book(String authorName, String title, int pages) {
+        this.authorName = authorName; // "this" unterscheidet das Feld vom Parameter
+        this.title = title;
+        this.pages = pages;
+        this.refNumber = 0; // refNumber immer auf 0 initialisieren
+    }
+
+    // Einzelne Print-Methoden für jedes Feld
+    public void printAuthor() {
+        System.out.println("Autor: " + authorName);
+    }
+
+    public void printTitle() {
+        System.out.println("Titel: " + title);
+    }
+
+    public void printPages() {
+        System.out.println("Seiten: " + pages);
+    }
+
+    // Gibt alle Details auf einmal aus
+    // Referenznummer wird nur angezeigt wenn sie gesetzt wurde (nicht 0)
+    public void printDetails() {
+        System.out.println("=== Buchdetails ===");
+        System.out.println("Autor:  " + authorName);
+        System.out.println("Titel:  " + title);
+        System.out.println("Seiten: " + pages);
+        if (refNumber != 0) {
+            // refNumber wurde gesetzt → anzeigen
+            System.out.println("Ref-Nr: " + refNumber);
+        } else {
+            // refNumber ist noch 0 → Hinweis ausgeben
+            System.out.println("Ref-Nr: nicht gesetzt");
+        }
+        System.out.println("==================");
+    }
+
+    // Getter: geben die privaten Felder nach außen zurück
+    public String getAuthorName() {
+        return authorName;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public int getPages() {
+        return pages;
+    }
+
+    public int getRefNumber() {
+        return refNumber;
+    }
+
+    // Setter für refNumber mit Validierung:
+    // Nur Zahlen größer als 10 werden akzeptiert
+    public void setRefNumber(int ref) {
+        if (ref > 10) {
+            refNumber = ref; // gültig → Feld wird aktualisiert
+        } else {
+            // ungültig → Fehlermeldung, Feld bleibt unverändert
+            System.out.println("Fehler: Die Referenznummer muss größer als 10 sein!");
+        }
+    }
+}
